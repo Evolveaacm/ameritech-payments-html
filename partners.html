@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partners - Ameritech Payments</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+    nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 48px;
+    }
+    .logo { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #fff; }
+    .logo-text { font-size: 24px; font-weight: bold; font-family: Georgia, "Times New Roman", serif; }
+    .logo-sub { display: flex; align-items: center; gap: 8px; margin-top: -2px; }
+    .logo-line { height: 1.5px; width: 32px; background: #fff; opacity: 0.5; }
+    .logo-sub-text { font-size: 10px; font-weight: bold; letter-spacing: 0.15em; color: #3b82f6; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { color: #d1d5db; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-btn { padding: 8px 20px; background: #fff; color: #000; border-radius: 9999px; font-weight: 600; text-decoration: none; font-size: 14px; }
+
+    section { position: relative; z-index: 10; padding: 80px 24px; }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-label { font-size: 14px; color: #3b82f6; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; }
+    h1 { font-size: 56px; font-weight: bold; margin-bottom: 24px; line-height: 1.2; }
+    h2 { font-size: 48px; font-weight: bold; margin-bottom: 24px; line-height: 1.2; }
+    .lead { font-size: 20px; color: #9ca3af; max-width: 800px; margin: 0 auto; }
+
+    .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+    .benefit-card { background: rgba(17, 24, 39, 0.3); border: 1px solid #1f2937; border-radius: 12px; padding: 32px; transition: all 0.3s; }
+    .benefit-card:hover { border-color: rgba(59, 130, 246, 0.5); }
+    .benefit-icon { font-size: 40px; margin-bottom: 16px; }
+    .benefit-card h3 { font-size: 20px; margin-bottom: 12px; }
+    .benefit-card p { color: #9ca3af; line-height: 1.6; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+    .step-card { text-align: center; }
+    .step-number { width: 64px; height: 64px; background: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; margin: 0 auto 16px; }
+    .step-card h3 { font-size: 20px; margin-bottom: 12px; }
+    .step-card p { color: #9ca3af; }
+
+    .form-section { background: linear-gradient(to bottom, transparent, rgba(30, 58, 138, 0.1), transparent); }
+    .form-container { background: rgba(17, 24, 39, 0.3); border: 1px solid #1f2937; border-radius: 16px; padding: 64px; max-width: 800px; margin: 0 auto; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .form-group { margin-bottom: 24px; }
+    .form-label { display: block; font-size: 14px; font-weight: 500; color: #d1d5db; margin-bottom: 8px; }
+    .form-required { color: #3b82f6; }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid #374151;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .form-textarea { resize: none; }
+    .form-submit { width: 100%; padding: 16px 32px; background: linear-gradient(to right, #2563eb, #1d4ed8); color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: box-shadow 0.3s; }
+    .form-submit:hover { box-shadow: 0 10px 40px rgba(37, 99, 235, 0.5); }
+    .form-note { text-align: center; font-size: 14px; color: #9ca3af; margin-top: 16px; }
+    .form-note a { color: #3b82f6; text-decoration: none; }
+    .form-note a:hover { text-decoration: underline; }
+
+    .success-message { text-align: center; padding: 64px 24px; }
+    .success-icon { font-size: 64px; margin-bottom: 24px; }
+    .success-message h3 { font-size: 32px; margin-bottom: 16px; }
+    .success-message p { color: #9ca3af; margin-bottom: 32px; }
+    .reset-btn { padding: 12px 24px; background: #2563eb; color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+    .faq-container { max-width: 800px; margin: 0 auto; }
+    .faq-item { background: rgba(17, 24, 39, 0.3); border: 1px solid #1f2937; border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+    .faq-item h3 { font-size: 18px; margin-bottom: 8px; }
+    .faq-item p { color: #9ca3af; line-height: 1.6; }
+
+    .cta-section { background: linear-gradient(to right, #2563eb, #1d4ed8); padding: 64px 24px; text-align: center; }
+    .cta-section h2 { margin-bottom: 24px; }
+    .cta-section p { font-size: 18px; margin-bottom: 32px; max-width: 700px; margin-left: auto; margin-right: auto; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .cta-btn-primary { display: inline-block; padding: 16px 32px; background: #fff; color: #2563eb; border-radius: 12px; font-weight: 600; text-decoration: none; transition: background 0.3s; }
+    .cta-btn-primary:hover { background: #f3f4f6; }
+    .cta-btn-secondary { display: inline-block; padding: 16px 32px; background: transparent; color: #fff; border: 2px solid #fff; border-radius: 12px; font-weight: 600; text-decoration: none; transition: background 0.3s; }
+    .cta-btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+
+    footer {
+      position: relative;
+      z-index: 10;
+      padding: 64px 24px;
+      border-top: 1px solid #1f2937;
+      background: #000;
+    }
+    .footer-content { max-width: 1200px; margin: 0 auto; }
+    .footer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; flex-wrap: wrap; gap: 32px; }
+    .footer-contacts { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-contacts a { color: #9ca3af; text-decoration: none; transition: color 0.3s; }
+    .footer-contacts a:hover { color: #3b82f6; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid #1f2937; flex-wrap: wrap; gap: 16px; }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { color: #9ca3af; text-decoration: none; font-size: 14px; transition: color 0.3s; }
+    .footer-links a:hover { color: #3b82f6; }
+    .copyright { color: #6b7280; font-size: 14px; }
+
+    .hidden { display: none; }
+
+    @media (max-width: 1024px) {
+      .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      h1 { font-size: 36px; }
+      h2 { font-size: 32px; }
+      .nav-links { display: none; }
+      .benefits-grid, .steps-grid { grid-template-columns: 1fr; }
+      .form-container { padding: 32px; }
+      .cta-buttons { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <nav>
+    <a href="index.html" class="logo">
+      <span class="logo-text">Ameritech</span>
+      <div class="logo-sub">
+        <div class="logo-line"></div>
+        <span class="logo-sub-text">PAYMENTS</span>
+        <div class="logo-line"></div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="products.html">Products</a>
+      <a href="partners.html" class="active">Partners</a>
+      <a href="https://app.advancefundsnetwork.com/application/KHlip10F2ONcpL7e45YxEhS7eoB3?partner=fR5kLIriQzc7gXgOmvEKZpw2UCl2" target="_blank">Funding</a>
+      <a href="tel:+18332069763" class="nav-btn">(833) 206-9763</a>
+    </div>
+  </nav>
+
+  <section>
+    <div class="section-header">
+      <p class="section-label">Referral Partner Program</p>
+      <h1>Partner with Evolve.<br>Grow Your Revenue.</h1>
+      <p class="lead">Join our referral partner program and earn competitive commissions while helping businesses access best-in-class payment solutions.</p>
+    </div>
+  </section>
+
+  <section style="background: linear-gradient(to bottom, transparent, rgba(30, 58, 138, 0.1), transparent); padding: 80px 24px;">
+    <div style="text-align: center; margin-bottom: 64px;">
+      <h2>Why Partner with Evolve?</h2>
+      <p style="font-size: 20px; color: #9ca3af; max-width: 700px; margin: 0 auto;">We make it easy and rewarding to refer businesses to our payment solutions</p>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">💰</div>
+        <h3>Competitive Commissions</h3>
+        <p>Earn generous residual income on every merchant you refer. Our commission structure rewards your success.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🎯</div>
+        <h3>Dedicated Support</h3>
+        <p>Get access to a dedicated partner success manager who will help you close deals and grow your portfolio.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📊</div>
+        <h3>Real-Time Tracking</h3>
+        <p>Access a partner portal with real-time reporting on referrals, commissions, and merchant activity.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🚀</div>
+        <h3>Fast Approvals</h3>
+        <p>Our streamlined underwriting process means your referrals get approved quickly, so you get paid faster.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🛠️</div>
+        <h3>Marketing Resources</h3>
+        <p>Get access to co-branded marketing materials, sales tools, and resources to help you succeed.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🤝</div>
+        <h3>No Exclusivity</h3>
+        <p>Work with multiple partners if you choose. We believe in earning your business through superior service.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div style="text-align: center; margin-bottom: 64px;">
+      <h2>How It Works</h2>
+      <p style="font-size: 20px; color: #9ca3af;">Getting started is simple</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h3>Apply</h3>
+        <p>Fill out our simple partner application form below</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h3>Get Approved</h3>
+        <p>We'll review your application and onboard you within 48 hours</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h3>Refer Businesses</h3>
+        <p>Start referring merchants and track them in your portal</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <h3>Earn Commissions</h3>
+        <p>Get paid monthly residual commissions on active merchants</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply" class="form-section">
+    <div style="text-align: center; margin-bottom: 48px;">
+      <h2>Apply Now</h2>
+      <p style="font-size: 20px; color: #9ca3af;">Join hundreds of partners who trust Evolve to power their merchant referrals</p>
+    </div>
+
+    <div class="form-container">
+      <div id="formContent">
+        <form id="partnerForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name" class="form-label">Full Name <span class="form-required">*</span></label>
+              <input type="text" id="name" name="name" class="form-input" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address <span class="form-required">*</span></label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="john@example.com" required>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="phone" class="form-label">Phone Number <span class="form-required">*</span></label>
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="(555) 123-4567" required>
+            </div>
+            <div class="form-group">
+              <label for="company" class="form-label">Company Name</label>
+              <input type="text" id="company" name="company" class="form-input" placeholder="Your Company">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="website" class="form-label">Website URL</label>
+            <input type="url" id="website" name="website" class="form-input" placeholder="https://yourwebsite.com">
+          </div>
+
+          <div class="form-group">
+            <label for="experience" class="form-label">Experience Level <span class="form-required">*</span></label>
+            <select id="experience" name="experience" class="form-select" required>
+              <option value="">Select your experience level</option>
+              <option value="new">New to payment processing</option>
+              <option value="some">Some experience in payment processing</option>
+              <option value="experienced">Experienced payment industry professional</option>
+              <option value="veteran">Veteran ISO/Agent with established portfolio</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message" class="form-label">Tell us about your business and why you want to partner with Evolve</label>
+            <textarea id="message" name="message" class="form-textarea" rows="4" placeholder="Share details about your current business, target market, and goals..."></textarea>
+          </div>
+
+          <button type="submit" class="form-submit">SUBMIT APPLICATION</button>
+
+          <p class="form-note">
+            This will open your default email client. Or call us directly at
+            <a href="tel:+18332069763">(833) 206-9763</a>
+          </p>
+        </form>
+      </div>
+
+      <div id="successMessage" class="hidden success-message">
+        <div class="success-icon">✅</div>
+        <h3>Application Submitted!</h3>
+        <p>Thank you for your interest in becoming an Evolve partner. We'll review your application and get back to you within 48 hours.</p>
+        <button onclick="resetForm()" class="reset-btn">Submit Another Application</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div style="text-align: center; margin-bottom: 64px;">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-container">
+      <div class="faq-item">
+        <h3>How much can I earn as a partner?</h3>
+        <p>Earnings vary based on the number and volume of merchants you refer. Our commission structure is competitive and includes both upfront bonuses and ongoing residual income. Contact us for specific commission details.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How long does it take to get approved?</h3>
+        <p>Most partner applications are reviewed and approved within 48 hours. Once approved, you'll receive access to your partner portal and marketing materials immediately.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Do I need experience in payment processing?</h3>
+        <p>No! We welcome partners at all experience levels. We provide comprehensive training, marketing materials, and ongoing support to help you succeed.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is there a cost to join the partner program?</h3>
+        <p>No, there are no fees to join our partner program. It's completely free to apply and start referring merchants.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I track my referrals and commissions?</h3>
+        <p>You'll have access to a partner portal with real-time reporting on all your referrals, their status, processing volume, and your commission earnings.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Ready to grow your business with Evolve?</h2>
+    <p>Join our partner program today and start earning competitive commissions</p>
+    <div class="cta-buttons">
+      <a href="#apply" class="cta-btn-primary">Apply Now</a>
+      <a href="tel:+18332069763" class="cta-btn-secondary">Call (833) 206-9763</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-top">
+        <a href="index.html" class="logo">
+          <span class="logo-text">Ameritech</span>
+          <div class="logo-sub">
+            <div class="logo-line"></div>
+            <span class="logo-sub-text">PAYMENTS</span>
+            <div class="logo-line"></div>
+          </div>
+        </a>
+        <div class="footer-contacts">
+          <a href="mailto:support@evolvemerchants.com">support@evolvemerchants.com</a>
+          <a href="tel:+18332069763">(833) 206-9763</a>
+        </div>
+      </div>
+
+      <div style="text-align: center; font-size: 14px; color: #6b7280; margin-bottom: 24px;">
+        Hours: Mon-Fri 8:00AM - 5:00PM
+      </div>
+
+      <div class="footer-bottom">
+        <div class="copyright">© 2025 Ameritech Payments. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="partners.html">Referral Partners</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const orbs = [];
+    const orbCount = window.innerWidth < 768 ? 4 : 8;
+
+    for (let i = 0; i < orbCount; i++) {
+      orbs.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: 100 + Math.random() * 150,
+        speedX: (Math.random() - 0.5) * 0.5,
+        speedY: (Math.random() - 0.5) * 0.5,
+        opacity: 0.2 + Math.random() * 0.15,
+        hue: 200 + Math.random() * 40
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      orbs.forEach(orb => {
+        const gradient = ctx.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, orb.radius);
+        gradient.addColorStop(0, `hsla(${orb.hue}, 100%, 60%, ${orb.opacity})`);
+        gradient.addColorStop(0.4, `hsla(${orb.hue}, 100%, 50%, ${orb.opacity * 0.6})`);
+        gradient.addColorStop(0.7, `hsla(${orb.hue}, 100%, 40%, ${orb.opacity * 0.3})`);
+        gradient.addColorStop(1, `hsla(${orb.hue}, 100%, 30%, 0)`);
+
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(orb.x, orb.y, orb.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        orb.x += orb.speedX;
+        orb.y += orb.speedY;
+
+        if (orb.x < -orb.radius) { orb.x = -orb.radius; orb.speedX *= -1; }
+        if (orb.x > canvas.width + orb.radius) { orb.x = canvas.width + orb.radius; orb.speedX *= -1; }
+        if (orb.y < -orb.radius) { orb.y = -orb.radius; orb.speedY *= -1; }
+        if (orb.y > canvas.height + orb.radius) { orb.y = canvas.height + orb.radius; orb.speedY *= -1; }
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    // Form submission
+    document.getElementById('partnerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        company: document.getElementById('company').value,
+        website: document.getElementById('website').value,
+        experience: document.getElementById('experience').value,
+        message: document.getElementById('message').value
+      };
+
+      const subject = 'Partner Program Application';
+      const body = `
+New Partner Program Application
+
+Name: ${formData.name}
+Email: ${formData.email}
+Phone: ${formData.phone || 'Not provided'}
+Company: ${formData.company || 'Not provided'}
+Website: ${formData.website || 'Not provided'}
+Experience: ${formData.experience}
+
+Additional Information:
+${formData.message || 'None provided'}
+      `.trim();
+
+      const mailtoLink = `mailto:support@evolvemerchants.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoLink;
+
+      document.getElementById('formContent').classList.add('hidden');
+      document.getElementById('successMessage').classList.remove('hidden');
+    });
+
+    function resetForm() {
+      document.getElementById('partnerForm').reset();
+      document.getElementById('formContent').classList.remove('hidden');
+      document.getElementById('successMessage').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>

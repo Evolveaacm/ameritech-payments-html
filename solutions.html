@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solutions - Ameritech Payments</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .container { position: relative; z-index: 10; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 48px;
+    }
+    .logo { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #fff; }
+    .logo-text { font-size: 24px; font-weight: bold; font-family: Georgia, "Times New Roman", serif; }
+    .logo-sub { display: flex; align-items: center; gap: 8px; margin-top: -2px; }
+    .logo-line { height: 1.5px; width: 32px; background: #fff; opacity: 0.5; }
+    .logo-sub-text { font-size: 10px; font-weight: bold; letter-spacing: 0.15em; color: #3b82f6; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { color: #d1d5db; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-btn { padding: 8px 20px; background: #fff; color: #000; border-radius: 9999px; font-weight: 600; text-decoration: none; font-size: 14px; }
+
+    section { position: relative; z-index: 10; padding: 80px 24px; }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-label { font-size: 14px; color: #3b82f6; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; }
+    h1 { font-size: 56px; font-weight: bold; margin-bottom: 24px; line-height: 1.2; }
+    h2 { font-size: 48px; font-weight: bold; margin-bottom: 24px; line-height: 1.2; }
+    .lead { font-size: 20px; color: #9ca3af; max-width: 800px; margin: 0 auto; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1400px; margin: 0 auto; }
+    .feature-card { background: rgba(17, 24, 39, 0.3); border: 1px solid #1f2937; border-radius: 16px; padding: 32px; transition: all 0.3s; }
+    .feature-card:hover { border-color: rgba(59, 130, 246, 0.5); box-shadow: 0 20px 50px rgba(59, 130, 246, 0.2); }
+    .feature-card h3 { font-size: 20px; font-weight: bold; margin-bottom: 12px; }
+    .feature-card p { color: #9ca3af; line-height: 1.6; font-size: 14px; }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 48px auto;
+    }
+    .partner-card {
+      background: linear-gradient(to bottom right, rgba(17, 24, 39, 0.4), rgba(31, 41, 55, 0.2));
+      border: 1px solid rgba(55, 65, 81, 0.3);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 96px;
+      transition: all 0.3s;
+      text-align: center;
+    }
+    .partner-card:hover { border-color: rgba(59, 130, 246, 0.4); background: rgba(31, 41, 55, 0.4); }
+    .partner-name { opacity: 0.7; transition: opacity 0.3s; font-size: 18px; font-weight: bold; color: #d1d5db; }
+    .partner-name.large { font-size: 24px; letter-spacing: 0.05em; }
+    .partner-sub { color: #60a5fa; font-size: 14px; font-weight: 600; margin-top: -4px; }
+
+    .industry-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+    .industry-card { background: rgba(17, 24, 39, 0.3); border: 1px solid #1f2937; border-radius: 12px; padding: 24px; display: flex; align-items: center; justify-content: center; height: 96px; transition: all 0.3s; }
+    .industry-card:hover { border-color: rgba(59, 130, 246, 0.5); }
+    .industry-card div { font-size: 18px; font-weight: bold; color: #9ca3af; }
+
+    .capabilities-section { background: linear-gradient(to bottom, transparent, rgba(30, 58, 138, 0.1), transparent); }
+    .capabilities-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 24px; }
+    .capability-item { color: #9ca3af; font-size: 14px; padding: 8px 0; }
+
+    .cta-section { background: linear-gradient(to right, #2563eb, #1d4ed8); padding: 64px 24px; text-align: center; }
+    .cta-section h2 { color: #fff; margin-bottom: 32px; }
+    .cta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 800px; margin: 0 auto 32px; }
+    .cta-item { font-size: 16px; }
+    .cta-btn { display: inline-block; padding: 16px 40px; background: #fff; color: #2563eb; border-radius: 12px; font-weight: 600; text-decoration: none; font-size: 18px; transition: background 0.3s; }
+    .cta-btn:hover { background: #f3f4f6; }
+
+    footer {
+      position: relative;
+      z-index: 10;
+      padding: 64px 24px;
+      border-top: 1px solid #1f2937;
+      background: #000;
+    }
+    .footer-content { max-width: 1200px; margin: 0 auto; }
+    .footer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; flex-wrap: wrap; gap: 32px; }
+    .footer-contacts { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-contacts a { color: #9ca3af; text-decoration: none; transition: color 0.3s; }
+    .footer-contacts a:hover { color: #3b82f6; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid #1f2937; flex-wrap: wrap; gap: 16px; }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { color: #9ca3af; text-decoration: none; font-size: 14px; transition: color 0.3s; }
+    .footer-links a:hover { color: #3b82f6; }
+    .copyright { color: #6b7280; font-size: 14px; }
+
+    @media (max-width: 1024px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .partners-grid { grid-template-columns: repeat(3, 1fr); }
+      .industry-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      h1 { font-size: 36px; }
+      h2 { font-size: 32px; }
+      .cards-grid, .industry-grid { grid-template-columns: 1fr; }
+      .partners-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .cta-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <nav>
+    <a href="index.html" class="logo">
+      <span class="logo-text">Ameritech</span>
+      <div class="logo-sub">
+        <div class="logo-line"></div>
+        <span class="logo-sub-text">PAYMENTS</span>
+        <div class="logo-line"></div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="solutions.html" class="active">Solutions</a>
+      <a href="products.html">Products</a>
+      <a href="partners.html">Partners</a>
+      <a href="https://app.advancefundsnetwork.com/application/KHlip10F2ONcpL7e45YxEhS7eoB3?partner=fR5kLIriQzc7gXgOmvEKZpw2UCl2" target="_blank">Funding</a>
+      <a href="tel:+18332069763" class="nav-btn">(833) 206-9763</a>
+    </div>
+  </nav>
+
+  <section>
+    <div class="section-header">
+      <p class="section-label">Smarter Payments with Evolve</p>
+      <h1>Select the solution that matches your business model.</h1>
+      <p class="lead">Whatever your goal—efficiency, savings, or flexibility—Evolve Merchant Services is built to support it.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="feature-card">
+        <h3>Low-Risk Processing</h3>
+        <p>Evolve's low-risk processing is built for compliant businesses in retail, hospitality, and professional services. Enjoy fast approvals, clear pricing, and smooth integrations that make onboarding effortless.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>High-Risk Processing</h3>
+        <p>From Medical Spas to Online Casinos, Evolve navigates high-risk industries with precision. Strong banking networks, intelligent fraud protection, and tailored underwriting keep you approved.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Business Funding</h3>
+        <p>Evolve's Business Funding solutions connect you with a nationwide network of 150+ direct lenders to secure fast, flexible capital tailored to your goals.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>ACH Processing</h3>
+        <p>Evolve's ACH processing offers a secure, cost-effective way to move funds directly between bank accounts—ideal for recurring payments, invoicing, and B2B transactions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: linear-gradient(to bottom, transparent, rgba(17, 24, 39, 0.2), transparent); padding-top: 80px; padding-bottom: 80px;">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 48px;">
+        <h3 style="font-size: 14px; color: #3b82f6; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px;">Integrated Technology Partners</h3>
+        <p style="color: #9ca3af;">Seamlessly connected with industry-leading platforms</p>
+      </div>
+
+      <div class="partners-grid">
+        <div class="partner-card">
+          <div>
+            <div class="partner-name">VALOR</div>
+            <div class="partner-sub">PayTech</div>
+          </div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-name">ingenico</div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-name large">PAX</div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-name">Déjàvoo</div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-name large">NMI</div>
+        </div>
+        <div class="partner-card">
+          <div>
+            <div class="partner-name" style="font-size: 14px;">Authorize</div>
+            <div class="partner-sub" style="font-size: 18px;">.Net</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 48px; margin-bottom: 48px;">
+        <h3 style="font-size: 14px; color: #3b82f6; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px;">Trusted By Industry Leaders</h3>
+        <p style="color: #9ca3af; margin-bottom: 32px;">Powering payments for businesses across every industry</p>
+      </div>
+
+      <div class="industry-grid">
+        <div class="industry-card"><div>RETAIL</div></div>
+        <div class="industry-card"><div>HOSPITALITY</div></div>
+        <div class="industry-card"><div>HEALTHCARE</div></div>
+        <div class="industry-card"><div>E-COMMERCE</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="capabilities-section" style="padding-top: 128px; padding-bottom: 128px;">
+    <div class="container">
+      <p class="section-label">Card Present</p>
+      <h2 style="margin-bottom: 16px;">On-Site Payment Solutions.</h2>
+      <p style="font-size: 20px; color: #9ca3af; margin-bottom: 48px;">
+        Efficient, secure payment processing—right at the point of sale.
+      </p>
+
+      <div style="margin-bottom: 48px;">
+        <h4 style="font-size: 18px; font-weight: bold; margin-bottom: 16px;">Capabilities</h4>
+        <div class="capabilities-grid">
+          <p class="capability-item">• Point-of-Sale Systems</p>
+          <p class="capability-item">• Retail Checkout</p>
+          <p class="capability-item">• Table-Side Payments</p>
+          <p class="capability-item">• Drive-Thru Support</p>
+          <p class="capability-item">• Multi-Lane Environments</p>
+          <p class="capability-item">• Contactless Setup</p>
+          <p class="capability-item">• Self-Service Terminals</p>
+          <p class="capability-item">• Loyalty Programs</p>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 48px;">
+        <h4 style="font-size: 18px; font-weight: bold; margin-bottom: 16px;">Key Features</h4>
+        <div class="capabilities-grid">
+          <p class="capability-item">• Integrated PIN Pads</p>
+          <p class="capability-item">• High-Speed Processors</p>
+          <p class="capability-item">• Robust Connectivity</p>
+          <p class="capability-item">• AI Fraud Prevention</p>
+          <p class="capability-item">• Offline Mode</p>
+          <p class="capability-item">• Real-Time Dashboards</p>
+          <p class="capability-item">• Contactless Tap</p>
+          <p class="capability-item">• EMV Compatibility</p>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="font-size: 18px; font-weight: bold; margin-bottom: 16px;">Secure Methods</h4>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+          <p class="capability-item">• EMV Chip</p>
+          <p class="capability-item">• Contactless</p>
+          <p class="capability-item">• Magstripe</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 128px; padding-bottom: 128px;">
+    <div class="container">
+      <p class="section-label">Card Not Present</p>
+      <h2 style="margin-bottom: 16px;">Process transactions from any location, with ease.</h2>
+      <p style="font-size: 20px; color: #9ca3af; margin-bottom: 48px;">
+        Online, Mobile, and Remote Payment Solutions
+      </p>
+
+      <div style="margin-bottom: 48px;">
+        <h4 style="font-size: 18px; font-weight: bold; margin-bottom: 16px;">Capabilities</h4>
+        <div class="capabilities-grid">
+          <p class="capability-item">• E-commerce</p>
+          <p class="capability-item">• Mobile Integration</p>
+          <p class="capability-item">• Recurring Billing</p>
+          <p class="capability-item">• Virtual Terminals</p>
+          <p class="capability-item">• Hosted Payment Pages</p>
+          <p class="capability-item">• Online Invoicing</p>
+          <p class="capability-item">• API-Driven Flows</p>
+          <p class="capability-item">• Subscription Tools</p>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 48px;">
+        <h4 style="font-size: 18px; font-weight: bold; margin-bottom: 16px;">Key Features</h4>
+        <div class="capabilities-grid">
+          <p class="capability-item">• QuickBooks Integration</p>
+          <p class="capability-item">• BNPL Support</p>
+          <p class="capability-item">• Crypto Acceptance</p>
+          <p class="capability-item">• A2A Transfers</p>
+          <p class="capability-item">• Mobile Wallet Support</p>
+          <p class="capability-item">• API Access</p>
+          <p class="capability-item">• PCI Compliance</p>
+          <p class="capability-item">• Multi-Currency</p>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="font-size: 18px; font-weight: bold; margin-bottom: 16px;">Secure Methods</h4>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+          <p class="capability-item">• Tokenization</p>
+          <p class="capability-item">• 3D Secure</p>
+          <p class="capability-item">• AVS & CVV</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>Stay ahead with smarter payment tech.</h2>
+      <div class="cta-grid">
+        <p class="cta-item">✓ Eliminate Processing Fees</p>
+        <p class="cta-item">✓ Custom Solutions for Any Industry</p>
+        <p class="cta-item">✓ Next-Day Funding</p>
+        <p class="cta-item">✓ Lower Costs with ACH</p>
+      </div>
+      <a href="tel:+18332069763" class="cta-btn">Call (833) 206-9763</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-top">
+        <a href="index.html" class="logo">
+          <span class="logo-text">Ameritech</span>
+          <div class="logo-sub">
+            <div class="logo-line"></div>
+            <span class="logo-sub-text">PAYMENTS</span>
+            <div class="logo-line"></div>
+          </div>
+        </a>
+        <div class="footer-contacts">
+          <a href="mailto:support@evolvemerchants.com">support@evolvemerchants.com</a>
+          <a href="tel:+18332069763">(833) 206-9763</a>
+        </div>
+      </div>
+
+      <div style="text-align: center; font-size: 14px; color: #6b7280; margin-bottom: 24px;">
+        Hours: Mon-Fri 8:00AM - 5:00PM
+      </div>
+
+      <div class="footer-bottom">
+        <div class="copyright">© 2025 Ameritech Payments. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="partners.html">Referral Partners</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const orbs = [];
+    const orbCount = window.innerWidth < 768 ? 4 : 8;
+
+    for (let i = 0; i < orbCount; i++) {
+      orbs.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: 100 + Math.random() * 150,
+        speedX: (Math.random() - 0.5) * 0.5,
+        speedY: (Math.random() - 0.5) * 0.5,
+        opacity: 0.2 + Math.random() * 0.15,
+        hue: 200 + Math.random() * 40
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      orbs.forEach(orb => {
+        const gradient = ctx.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, orb.radius);
+        gradient.addColorStop(0, `hsla(${orb.hue}, 100%, 60%, ${orb.opacity})`);
+        gradient.addColorStop(0.4, `hsla(${orb.hue}, 100%, 50%, ${orb.opacity * 0.6})`);
+        gradient.addColorStop(0.7, `hsla(${orb.hue}, 100%, 40%, ${orb.opacity * 0.3})`);
+        gradient.addColorStop(1, `hsla(${orb.hue}, 100%, 30%, 0)`);
+
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(orb.x, orb.y, orb.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        orb.x += orb.speedX;
+        orb.y += orb.speedY;
+
+        if (orb.x < -orb.radius) { orb.x = -orb.radius; orb.speedX *= -1; }
+        if (orb.x > canvas.width + orb.radius) { orb.x = canvas.width + orb.radius; orb.speedX *= -1; }
+        if (orb.y < -orb.radius) { orb.y = -orb.radius; orb.speedY *= -1; }
+        if (orb.y > canvas.height + orb.radius) { orb.y = canvas.height + orb.radius; orb.speedY *= -1; }
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>

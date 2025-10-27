@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - Ameritech Payments</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+    nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 48px;
+    }
+    .logo { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #fff; }
+    .logo-text { font-size: 24px; font-weight: bold; font-family: Georgia, "Times New Roman", serif; }
+    .logo-sub { display: flex; align-items: center; gap: 8px; margin-top: -2px; }
+    .logo-line { height: 1.5px; width: 32px; background: #fff; opacity: 0.5; }
+    .logo-sub-text { font-size: 10px; font-weight: bold; letter-spacing: 0.15em; color: #3b82f6; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { color: #d1d5db; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-btn { padding: 8px 20px; background: #fff; color: #000; border-radius: 9999px; font-weight: 600; text-decoration: none; font-size: 14px; }
+
+    section { position: relative; z-index: 10; padding: 80px 24px; }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-label { font-size: 14px; color: #3b82f6; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; }
+    h1 { font-size: 56px; font-weight: bold; margin-bottom: 24px; line-height: 1.2; }
+    h2 { font-size: 48px; font-weight: bold; margin-bottom: 24px; line-height: 1.2; }
+    .lead { font-size: 20px; color: #9ca3af; max-width: 800px; margin: 0 auto; }
+
+    .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; max-width: 1200px; margin: 0 auto 80px; }
+    .product-visual { background: linear-gradient(to bottom right, rgba(30, 58, 138, 0.3), rgba(29, 78, 216, 0.2)); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 16px; padding: 48px; min-height: 300px; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .product-icon { font-size: 64px; margin-bottom: 16px; }
+    .product-label { font-size: 18px; color: #9ca3af; }
+    .product-content h3 { font-size: 32px; margin-bottom: 16px; }
+    .product-content p { color: #9ca3af; margin-bottom: 24px; line-height: 1.6; }
+    .product-btn { display: inline-block; padding: 12px 24px; background: #1f2937; color: #fff; border-radius: 8px; text-decoration: none; transition: background 0.3s; }
+    .product-btn:hover { background: #374151; }
+
+    .payment-types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+    .payment-card { background: rgba(17, 24, 39, 0.3); border: 1px solid #1f2937; border-radius: 12px; padding: 24px; text-align: center; transition: all 0.3s; }
+    .payment-card:hover { border-color: rgba(59, 130, 246, 0.5); }
+    .payment-card-icon { font-size: 40px; margin-bottom: 12px; }
+    .payment-card h3 { font-size: 18px; margin-bottom: 8px; }
+    .payment-card p { font-size: 14px; color: #9ca3af; }
+
+    .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+    .benefit-card { background: rgba(17, 24, 39, 0.3); border: 1px solid #1f2937; border-radius: 12px; padding: 32px; transition: all 0.3s; }
+    .benefit-card:hover { border-color: rgba(59, 130, 246, 0.5); }
+    .benefit-icon { font-size: 40px; margin-bottom: 16px; }
+    .benefit-card h3 { font-size: 20px; margin-bottom: 12px; }
+    .benefit-card p { color: #9ca3af; line-height: 1.6; }
+
+    .cta-section { background: linear-gradient(to right, #2563eb, #1d4ed8); padding: 64px 24px; text-align: center; }
+    .cta-section h2 { margin-bottom: 24px; }
+    .cta-section p { font-size: 18px; margin-bottom: 32px; max-width: 700px; margin-left: auto; margin-right: auto; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .cta-btn-primary { display: inline-block; padding: 16px 32px; background: #fff; color: #2563eb; border-radius: 12px; font-weight: 600; text-decoration: none; transition: background 0.3s; }
+    .cta-btn-primary:hover { background: #f3f4f6; }
+    .cta-btn-secondary { display: inline-block; padding: 16px 32px; background: transparent; color: #fff; border: 2px solid #fff; border-radius: 12px; font-weight: 600; text-decoration: none; transition: background 0.3s; }
+    .cta-btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+
+    footer {
+      position: relative;
+      z-index: 10;
+      padding: 64px 24px;
+      border-top: 1px solid #1f2937;
+      background: #000;
+    }
+    .footer-content { max-width: 1200px; margin: 0 auto; }
+    .footer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; flex-wrap: wrap; gap: 32px; }
+    .footer-contacts { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-contacts a { color: #9ca3af; text-decoration: none; transition: color 0.3s; }
+    .footer-contacts a:hover { color: #3b82f6; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid #1f2937; flex-wrap: wrap; gap: 16px; }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { color: #9ca3af; text-decoration: none; font-size: 14px; transition: color 0.3s; }
+    .footer-links a:hover { color: #3b82f6; }
+    .copyright { color: #6b7280; font-size: 14px; }
+
+    @media (max-width: 1024px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .payment-types { grid-template-columns: repeat(2, 1fr); }
+      .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      h1 { font-size: 36px; }
+      h2 { font-size: 32px; }
+      .nav-links { display: none; }
+      .payment-types, .benefits-grid { grid-template-columns: 1fr; }
+      .cta-buttons { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <nav>
+    <a href="index.html" class="logo">
+      <span class="logo-text">Ameritech</span>
+      <div class="logo-sub">
+        <div class="logo-line"></div>
+        <span class="logo-sub-text">PAYMENTS</span>
+        <div class="logo-line"></div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="partners.html">Partners</a>
+      <a href="https://app.advancefundsnetwork.com/application/KHlip10F2ONcpL7e45YxEhS7eoB3?partner=fR5kLIriQzc7gXgOmvEKZpw2UCl2" target="_blank">Funding</a>
+      <a href="tel:+18332069763" class="nav-btn">(833) 206-9763</a>
+    </div>
+  </nav>
+
+  <section>
+    <div class="section-header">
+      <p class="section-label">Products</p>
+      <h1>Payments that follow your business—anytime, anywhere</h1>
+      <p class="lead">From mobile card readers to enterprise-grade POS systems—Evolve equips you to accept payments your way: secure, seamless, and evolved.</p>
+    </div>
+  </section>
+
+  <section style="background: linear-gradient(to bottom, transparent, rgba(30, 58, 138, 0.1), transparent); padding: 80px 24px;">
+    <div class="product-grid">
+      <div class="product-visual">
+        <div>
+          <div class="product-icon">📱</div>
+          <div class="product-label">Mobile Payment Interface</div>
+        </div>
+      </div>
+      <div class="product-content">
+        <h3>Payments</h3>
+        <p>Process transactions on your phone, tablet, or desktop—no hardware needed.</p>
+        <a href="#contact" class="product-btn">EXPLORE OPTIONS</a>
+      </div>
+    </div>
+
+    <div class="product-grid">
+      <div class="product-content" style="order: 2;">
+        <h3>Terminal</h3>
+        <p>All-in-one card readers, designed for mobility and precision.</p>
+        <a href="#contact" class="product-btn">EXPLORE OPTIONS</a>
+      </div>
+      <div class="product-visual" style="order: 1;">
+        <div>
+          <div class="product-icon">💳</div>
+          <div class="product-label">Card Terminal Device</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-grid">
+      <div class="product-visual">
+        <div>
+          <div class="product-icon">🖥️</div>
+          <div class="product-label">POS System Interface</div>
+        </div>
+      </div>
+      <div class="product-content">
+        <h3>POS</h3>
+        <p>POS technology that adapts to your business, not the other way around. Clear displays, intuitive interfaces, and seamless transactions.</p>
+        <a href="#contact" class="product-btn">EXPLORE OPTIONS</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div style="text-align: center; margin-bottom: 64px;">
+      <h2>All Payment Types. One Platform.</h2>
+      <p style="font-size: 20px; color: #9ca3af; max-width: 700px; margin: 0 auto;">Accept every major payment method with confidence</p>
+    </div>
+
+    <div class="payment-types">
+      <div class="payment-card">
+        <div class="payment-card-icon">💳</div>
+        <h3>Credit & Debit</h3>
+        <p>Visa, Mastercard, Amex, Discover</p>
+      </div>
+      <div class="payment-card">
+        <div class="payment-card-icon">📱</div>
+        <h3>Mobile Wallets</h3>
+        <p>Apple Pay, Google Pay, Samsung Pay</p>
+      </div>
+      <div class="payment-card">
+        <div class="payment-card-icon">🏦</div>
+        <h3>ACH / eCheck</h3>
+        <p>Bank-to-bank transfers</p>
+      </div>
+      <div class="payment-card">
+        <div class="payment-card-icon">🌐</div>
+        <h3>Alternative</h3>
+        <p>BNPL, Crypto, A2A</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: linear-gradient(to bottom, transparent, rgba(30, 58, 138, 0.1), transparent); padding: 128px 24px;">
+    <div style="text-align: center; margin-bottom: 64px;">
+      <h2>Why Choose Evolve Hardware?</h2>
+      <p style="font-size: 20px; color: #9ca3af; max-width: 700px; margin: 0 auto;">Built for reliability, designed for growth</p>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">🔒</div>
+        <h3>Bank-Level Security</h3>
+        <p>End-to-end encryption, PCI-DSS compliance, and tokenization protect every transaction.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <h3>Lightning Fast</h3>
+        <p>Process payments in seconds with high-speed processors and reliable connectivity.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🔧</div>
+        <h3>Easy Integration</h3>
+        <p>Seamless setup with your existing systems, plus 24/7 technical support.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📊</div>
+        <h3>Real-Time Reporting</h3>
+        <p>Track sales, inventory, and customer data with powerful analytics dashboards.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🌍</div>
+        <h3>Work Anywhere</h3>
+        <p>Cloud-based systems let you manage your business from any device, anywhere.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">💰</div>
+        <h3>Competitive Pricing</h3>
+        <p>Transparent rates with no hidden fees. Plus, free equipment options available.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="cta-section">
+    <h2>Ready to upgrade your payment systems?</h2>
+    <p>Let's find the perfect hardware and software solution for your business needs.</p>
+    <div class="cta-buttons">
+      <a href="https://calendly.com/-evolvemerchants" target="_blank" class="cta-btn-primary">Schedule a Demo</a>
+      <a href="tel:+18332069763" class="cta-btn-secondary">Call (833) 206-9763</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-top">
+        <a href="index.html" class="logo">
+          <span class="logo-text">Ameritech</span>
+          <div class="logo-sub">
+            <div class="logo-line"></div>
+            <span class="logo-sub-text">PAYMENTS</span>
+            <div class="logo-line"></div>
+          </div>
+        </a>
+        <div class="footer-contacts">
+          <a href="mailto:support@evolvemerchants.com">support@evolvemerchants.com</a>
+          <a href="tel:+18332069763">(833) 206-9763</a>
+        </div>
+      </div>
+
+      <div style="text-align: center; font-size: 14px; color: #6b7280; margin-bottom: 24px;">
+        Hours: Mon-Fri 8:00AM - 5:00PM
+      </div>
+
+      <div class="footer-bottom">
+        <div class="copyright">© 2025 Ameritech Payments. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="partners.html">Referral Partners</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const orbs = [];
+    const orbCount = window.innerWidth < 768 ? 4 : 8;
+
+    for (let i = 0; i < orbCount; i++) {
+      orbs.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: 100 + Math.random() * 150,
+        speedX: (Math.random() - 0.5) * 0.5,
+        speedY: (Math.random() - 0.5) * 0.5,
+        opacity: 0.2 + Math.random() * 0.15,
+        hue: 200 + Math.random() * 40
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      orbs.forEach(orb => {
+        const gradient = ctx.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, orb.radius);
+        gradient.addColorStop(0, `hsla(${orb.hue}, 100%, 60%, ${orb.opacity})`);
+        gradient.addColorStop(0.4, `hsla(${orb.hue}, 100%, 50%, ${orb.opacity * 0.6})`);
+        gradient.addColorStop(0.7, `hsla(${orb.hue}, 100%, 40%, ${orb.opacity * 0.3})`);
+        gradient.addColorStop(1, `hsla(${orb.hue}, 100%, 30%, 0)`);
+
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(orb.x, orb.y, orb.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        orb.x += orb.speedX;
+        orb.y += orb.speedY;
+
+        if (orb.x < -orb.radius) { orb.x = -orb.radius; orb.speedX *= -1; }
+        if (orb.x > canvas.width + orb.radius) { orb.x = canvas.width + orb.radius; orb.speedX *= -1; }
+        if (orb.y < -orb.radius) { orb.y = -orb.radius; orb.speedY *= -1; }
+        if (orb.y > canvas.height + orb.radius) { orb.y = canvas.height + orb.radius; orb.speedY *= -1; }
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
